@@ -1,5 +1,6 @@
 import numpy as np
 import pandas as pd
+from sklearn.metrics.pairwise import cosine_similarity
 
 data = pd.read_csv("games.csv")
 print(data.head())
@@ -31,3 +32,11 @@ features_df = Genre_features.copy()
 features_df["norm_rating"] = norm_rating
 features_array = features_df.values
 print(features_array)
+
+sm_matrix = cosine_similarity(features_array, features_array)
+def RecommendGames(title, data, sm_matrix, top_n = 10):
+    title = title.lower()
+    matches = data[data["Title"].str.lower()==title]
+    print(matches)
+
+RecommendGames("Minecraft", data, sm_matrix)
